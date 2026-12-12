@@ -1,0 +1,17 @@
+# StudyLock (Doomscroll)
+
+A parental-control study app. Instagram, TikTok, YouTube Shorts and X stay **locked until screen time is earned** by practicing what the school or a parent assigned.
+
+- **Assignments:** a parent pastes the assignment or snaps a photo of the worksheet, picks the grade, and AI writes new practice questions on the same skills, using the parent's own Gemini, Claude or OpenAI key.
+- **Screen time credits:** the parent sets the minutes per correct answer, free minutes per day, the daily cap, and can give bonus time. There's also a **practice breaks** mode (strict or passive).
+- **Parent PIN** locks the rules, assignments and AI key. On a child's iPhone in Family Sharing, the app can't be deleted without parent approval. On Android, use Google Family Link for that.
+
+| Folder | What it is |
+| --- | --- |
+| `android/` | Android app (this repo builds the `family` flavor) |
+| `ios/` | iPhone app (scheme **StudyLock**) |
+| `web/`, `extension/` | Shared with FTCE Study |
+
+**Get the APK:** Actions → **Build Android APK** → latest run → **StudyLock-apk**.
+
+This repo shares its code with **[Ftcestudy](https://github.com/PurpleNinjaRadish/Ftcestudy)**. Pushes here are copied there automatically (only this README differs). Setup, testing and the sync token are explained in **[SUITE.md](SUITE.md)**.
