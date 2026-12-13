@@ -12,6 +12,8 @@ A parental-control study app. Instagram, TikTok, YouTube Shorts and X stay **loc
 | `ios/` | iPhone app (scheme **StudyLock**) |
 | `web/`, `extension/` | Shared with FTCE Study |
 
+**Beta testers: report problems from inside the app.** In StudyLock's parent settings, tap **Report a problem**. If the app ever closes by itself, it offers to report that the next time it opens. Reports become [issues here](https://github.com/PurpleNinjaRadish/Doomscroll/issues?q=label%3Abeta) with the app version and phone details (nothing personal). Setup notes: `SUITE.md` and `tools/report-relay`.
+
 **Install on Android:** on the phone, tap **[Download StudyLock.apk](https://github.com/PurpleNinjaRadish/Doomscroll/releases/latest/download/StudyLock.apk)** and open it. Every push to `main` updates this link.
 
 This repo shares its code with **[Ftcestudy](https://github.com/PurpleNinjaRadish/Ftcestudy)**. Pushes here are copied there automatically (only this README differs). Setup, testing and the sync token are explained in **[SUITE.md](SUITE.md)**.
