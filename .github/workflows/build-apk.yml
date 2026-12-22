@@ -2,7 +2,7 @@ name: Build Android APK
 # Shared by both repos. Ftcestudy builds FTCE Study; Doomscroll builds StudyLock.
 on:
   push:
-    branches: [main]
+    branches: [main, rbt-offshoot]
     paths: ["android/**", "web/**", "docs/wiki/**", "content/**", "tools/**", "extension/**", ".github/workflows/build-apk.yml"]
   workflow_dispatch: {}
 jobs:
@@ -40,12 +40,13 @@ jobs:
         working-directory: android
         run: |
           TASK="assemble$(echo ${FLAVOR:0:1} | tr a-z A-Z)${FLAVOR:1}Debug"
-          gradle "$TASK" --no-daemon
+          gradle $TASK --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ env.APP }}-apk
           path: android/app/build/outputs/apk/${{ env.FLAVOR }}/debug/*.apk
       - name: Publish the APK as a direct download (release "latest")
+        if: github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -55,7 +56,7 @@ jobs:
               --notes "Built automatically from main. On your Android phone, download $APP.apk and open it to install."
           gh release upload latest "$APP.apk" --clobber -R "$GITHUB_REPOSITORY"
       - name: Publish the Chrome extension as a download (FTCE Study repo)
-        if: contains(github.repository, 'ftcestudy')
+        if: github.ref == 'refs/heads/main' && contains(github.repository, 'ftcestudy')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

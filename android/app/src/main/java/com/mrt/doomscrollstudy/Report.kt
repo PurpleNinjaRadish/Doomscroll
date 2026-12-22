@@ -26,8 +26,8 @@ import java.util.Locale
 object Report {
     const val CONFIG_URL = "https://raw.githubusercontent.com/PurpleNinjaRadish/Ftcestudy/main/report-config.json"
     val REPO get() = if (BuildConfig.FAMILY) "PurpleNinjaRadish/Doomscroll" else "PurpleNinjaRadish/Ftcestudy"
-    val APP get() = if (BuildConfig.FAMILY) "studylock" else "ftce"
-    val APP_NAME get() = if (BuildConfig.FAMILY) "StudyLock" else "FTCE Study"
+    val APP get() = if (BuildConfig.FAMILY) "studylock" else if (BuildConfig.FLAVOR == "rbt") "rbt" else "ftce"
+    val APP_NAME get() = if (BuildConfig.FAMILY) "StudyLock" else if (BuildConfig.FLAVOR == "rbt") "RBT Study" else "FTCE Study"
     val KINDS = listOf(
         "bug" to "Something isn't working",
         "question" to "A question or answer is wrong",
@@ -131,7 +131,7 @@ object Report {
      */
     fun send(payload: JSONObject, readTimeoutMs: Int = 40000): JSONObject {
         val cfg = try { JSONObject(get("$CONFIG_URL?t=${System.currentTimeMillis()}")) }
-            catch (e: Exception) { return JSONObject().put("ok", false).put("error", "Could not reach the FTCE Study beta service. Check your connection and try again.") }
+            catch (e: Exception) { return JSONObject().put("ok", false).put("error", "Could not reach the $APP_NAME beta service. Check your connection and try again.") }
         val relay = cfg.optString("relay").trim()
         if (relay.isEmpty()) return JSONObject().put("ok", false).put("noRelay", true)
         val u = URL(relay)
@@ -154,7 +154,7 @@ object Report {
             code = c.responseCode
         }
         val text = (if (code in 200..299) c.inputStream else c.errorStream)?.bufferedReader()?.use { it.readText() } ?: ""
-        return try { JSONObject(text) } catch (e: Exception) { JSONObject().put("ok", false).put("error", "The FTCE Study beta service answered $code. Try again in a minute.") }
+        return try { JSONObject(text) } catch (e: Exception) { JSONObject().put("ok", false).put("error", "The $APP_NAME beta service answered $code. Try again in a minute.") }
     }
 
     private fun get(url: String): String {

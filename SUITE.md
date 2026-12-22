@@ -162,6 +162,20 @@ Browsers can't fetch FTCE pages for another site, so the web app's Library card 
 
 The FTCE helper bookmark is still there under "Other ways to load it".
 
+## Tracks: FTCE and RBT in one app
+
+The app has two tracks, chosen on the first screen ("What are you studying for?") and switchable in **Me**:
+
+- **FTCE:** only FTCE exams; several at once with the multiple-exams setting.
+- **RBT:** only the RBT exam (selected by itself), with the Autism Partnership Foundation 40-hour course tools.
+
+Each track keeps its own exams (`S.focusBy`). The track is stored on the device (`localStorage.track`); existing installs are put on the track of the exams they already study. `?app=rbt` / `?app=ftce` in the address fixes the track (handy for links on the web version).
+
+- **RBT content:** `content/RBT.md`, the 6 domains (A–F) of the RBT Test Content Outline (3rd ed.) with their weights, every task in our own words, study guides and AI-written practice. Nothing copied from BACB documents or the course. Lessons use each exam's own terms (`VOC`): domains and tasks for RBT, competencies and skills for FTCE.
+- **40-hour course (Android):** the RBT card opens the **course browser** (`CourseActivity`): the student signs in with their own APF account; pages stay on APF's site. Phone fit or desktop layout, pop-out (picture-in-picture) through the player's own full screen, auto pop-out, ad and pop-up blocking, auto-play and next lesson after a quiz, quiz auto-start, lock-screen audio, remembered mute, a page check report for fixing, and **Save handouts** (downloads the course's handout files with the student's sign-in into app storage; the study app adds them to the RBT Library on that phone). Only `autismpartnershipfoundation.org` pages can be opened from the study app.
+- **Listen & learn:** one exam part at a time with a short spoken overview, "Go deeper" by task, cleaned and de-duplicated passages from the student's files, a review list, and a reading-speed button.
+- The `rbt` Gradle flavor (app id `com.mrt.rbtstudy`, track fixed to RBT) still builds locally with `gradle assembleRbtDebug`, but CI no longer publishes it.
+
 ## Built-in content (content/*.md)
 
 One file per exam: `825`–`828` (General Knowledge), `083` (Professional Education), `061` (ESE K–12). Each has the
