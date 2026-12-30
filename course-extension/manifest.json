@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "APF Course Helper",
+  "version": "0.1.0",
+  "description": "Makes Autism Partnership Foundation's free 40-hour RBT course easier to use: hides ads and pop-ups, auto-plays lessons, starts quizzes, goes to the next lesson after a quiz, remembers mute, and pops the video out. APF still tracks your progress.",
+  "permissions": ["declarativeNetRequest", "storage"],
+  "host_permissions": ["https://*.autismpartnershipfoundation.org/*"],
+  "declarative_net_request": { "rule_resources": [{ "id": "ads", "enabled": true, "path": "rules.json" }] },
+  "content_scripts": [
+    { "matches": ["https://*.autismpartnershipfoundation.org/*"], "css": ["course.css"], "run_at": "document_start" },
+    { "matches": ["https://*.autismpartnershipfoundation.org/*"], "js": ["course.js"], "run_at": "document_idle" }
+  ],
+  "browser_specific_settings": { "gecko": { "id": "apf-course-helper@purpleninjaradish" } }
+}

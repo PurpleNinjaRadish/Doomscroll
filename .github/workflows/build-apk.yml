@@ -3,7 +3,7 @@ name: Build Android APK
 on:
   push:
     branches: [main, rbt-offshoot]
-    paths: ["android/**", "web/**", "docs/wiki/**", "content/**", "tools/**", "extension/**", ".github/workflows/build-apk.yml"]
+    paths: ["android/**", "web/**", "docs/wiki/**", "content/**", "tools/**", "extension/**", "course-extension/**", ".github/workflows/build-apk.yml"]
   workflow_dispatch: {}
 jobs:
   build:
@@ -63,3 +63,12 @@ jobs:
           rm -rf "$RUNNER_TEMP/ext" && mkdir -p "$RUNNER_TEMP/ext" && cp -r extension "$RUNNER_TEMP/ext/Doom-Scroll-Study"
           (cd "$RUNNER_TEMP/ext" && zip -qr Doom-Scroll-Study-Chrome.zip Doom-Scroll-Study)
           gh release upload latest "$RUNNER_TEMP/ext/Doom-Scroll-Study-Chrome.zip" --clobber -R "$GITHUB_REPOSITORY"
+      - name: Publish the APF Course Helper extension (Chrome, Edge, Orion on iPad)
+        if: github.ref == 'refs/heads/main' && contains(github.repository, 'ftcestudy')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Zipped with manifest.json at the top: Orion's "Install from file" and Chrome's "Load unpacked" (after unzipping) both take it.
+          rm -f "$RUNNER_TEMP/APF-Course-Helper.zip"
+          (cd course-extension && zip -qr "$RUNNER_TEMP/APF-Course-Helper.zip" .)
+          gh release upload latest "$RUNNER_TEMP/APF-Course-Helper.zip" --clobber -R "$GITHUB_REPOSITORY"
